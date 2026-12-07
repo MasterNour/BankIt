@@ -1,4 +1,5 @@
 #include "Account.h"
+#include "Customer.h"
 #include <iostream>
 
 using namespace std;
@@ -36,7 +37,7 @@ class Account {
                 balance -= amount;
                 addTransaction("Withdrawal", amount);
             } else {
-                cout << "Invalid withdrawal amount." << endl;
+                cout << "Insufficient funds" << endl;
             }
         }
 
