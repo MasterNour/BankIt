@@ -1,20 +1,21 @@
 #include "Customer.h"
 #include <iostream>
+using namespace std;
 
 Customer::Customer() : Person(), occupation(Occupation::STUDENT), accountsOpened(0) {
 }
 
-Customer::Customer(int id, const std::string& personName, const std::string& personCity, Occupation occ)
+Customer::Customer(int id, const string& personName, const string& personCity, Occupation occ)
     : Person(id, personName, personCity), occupation(occ), accountsOpened(0) {
 }
 
 void Customer::displayInfo() const {
-    std::cout << personId << " | " << name << " | " << city << " | " << getRole()
+    cout << personId << " | " << name << " | " << city << " | " << getRole()
               << " | " << occupationToString(occupation)
-              << " | accounts: " << accountsOpened << std::endl;
+              << " | accounts: " << accountsOpened << endl;
 }
 
-std::string Customer::getRole() const {
+string Customer::getRole() const {
     return "Customer";
 }
 

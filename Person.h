@@ -2,6 +2,7 @@
 #define PERSON_H
 
 #include <string>
+using namespace std;
 
 class Person {
 private:
@@ -9,20 +10,20 @@ private:
 
 protected:
     int personId;
-    std::string name;
-    std::string city;
+    string name;
+    string city;
 
 public:
     Person();
-    Person(int id, const std::string& personName, const std::string& personCity);
+    Person(int id, const string& personName, const string& personCity);
     virtual ~Person();
 
     virtual void displayInfo() const = 0;
-    virtual std::string getRole() const = 0;
+    virtual string getRole() const = 0;
 
     int getPersonId() const;
-    std::string getName() const;
-    std::string getCity() const;
+    string getName() const;
+    string getCity() const;
     static int getTotalPersons();
 };
 

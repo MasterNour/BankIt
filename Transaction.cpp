@@ -1,6 +1,7 @@
 #include "Transaction.h"
 #include "Account.h"
 #include "AccountPlan.h"
+using namespace std;
 
 int Transaction::totalTransactions = 0;
 
@@ -62,9 +63,14 @@ bool Transaction::operator>(const Transaction& other) const {
     return calculateTotalAmount() > other.calculateTotalAmount();
 }
 
-std::ostream& operator<<(std::ostream& out, const Transaction& t) {
+ostream& operator<<(ostream& out, const Transaction& t) {
     out << "Transaction " << t.transactionId << " | " << transactionTypeToString(t.type)
-        << " | account " << (t.account ? t.account->getAccountId() : 0);
+        << " | account ";
+    if (t.account != nullptr) {
+        out << t.account->getAccountId();
+    } else {
+        out << 0;
+    }
     if (t.targetAccount != nullptr) {
         out << " -> account " << t.targetAccount->getAccountId();
     }

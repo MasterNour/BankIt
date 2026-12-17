@@ -1,6 +1,6 @@
 #include "Date.h"
 #include <sstream>
-#include <iomanip>
+using namespace std;
 
 Date::Date() : day(1), month(1), year(2026) {
 }
@@ -23,9 +23,11 @@ bool Date::operator==(const Date& other) const {
     return day == other.day && month == other.month && year == other.year;
 }
 
-std::string Date::toString() const {
-    std::ostringstream out;
-    out << std::setfill('0') << std::setw(2) << day << "/"
-        << std::setw(2) << month << "/" << std::setw(4) << year;
+string Date::toString() const {
+    ostringstream out;
+    if (day < 10) out << "0";
+    out << day << "/";
+    if (month < 10) out << "0";
+    out << month << "/" << year;
     return out.str();
 }

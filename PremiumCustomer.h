@@ -2,6 +2,7 @@
 #define PREMIUMCUSTOMER_H
 
 #include "Customer.h"
+using namespace std;
 
 class PremiumCustomer : public Customer {
 private:
@@ -10,12 +11,12 @@ private:
 
 public:
     PremiumCustomer();
-    PremiumCustomer(int id, const std::string& personName, const std::string& personCity,
+    PremiumCustomer(int id, const string& personName, const string& personCity,
                     Occupation occ, double limit = 5000);
     PremiumCustomer(const Customer& c, double limit);
 
     void displayInfo() const override;
-    std::string getRole() const override;
+    string getRole() const override;
     double getOverdraftLimit() const override;
     void addRewardPoint() override;
 

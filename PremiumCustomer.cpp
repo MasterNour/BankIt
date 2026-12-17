@@ -1,10 +1,11 @@
 #include "PremiumCustomer.h"
 #include <iostream>
+using namespace std;
 
 PremiumCustomer::PremiumCustomer() : Customer(), overdraftLimit(5000), rewardPoints(0) {
 }
 
-PremiumCustomer::PremiumCustomer(int id, const std::string& personName, const std::string& personCity,
+PremiumCustomer::PremiumCustomer(int id, const string& personName, const string& personCity,
                                  Occupation occ, double limit)
     : Customer(id, personName, personCity, occ), overdraftLimit(limit), rewardPoints(0) {
 }
@@ -14,14 +15,14 @@ PremiumCustomer::PremiumCustomer(const Customer& c, double limit)
 }
 
 void PremiumCustomer::displayInfo() const {
-    std::cout << personId << " | " << name << " | " << city << " | " << getRole()
+    cout << personId << " | " << name << " | " << city << " | " << getRole()
               << " | " << occupationToString(getOccupation())
               << " | accounts: " << getAccountsOpened()
               << " | overdraft limit: " << overdraftLimit << " EGP"
-              << " | reward points: " << rewardPoints << std::endl;
+              << " | reward points: " << rewardPoints << endl;
 }
 
-std::string PremiumCustomer::getRole() const {
+string PremiumCustomer::getRole() const {
     return "Premium";
 }
 

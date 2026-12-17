@@ -2,6 +2,7 @@
 #include "Customer.h"
 #include "AccountPlan.h"
 #include "Transaction.h"
+using namespace std;
 
 Account::Account()
     : accountId(0), owner(nullptr), plan(nullptr), balance(0), historyCount(0), historyCapacity(2) {
@@ -99,24 +100,34 @@ double Account::calculateYearlyInterest() const {
 }
 
 void Account::printStatement() const {
-    std::cout << "Statement for account " << accountId << std::endl;
+    cout << "Statement for account " << accountId << endl;
     if (historyCount == 0) {
-        std::cout << "No transactions yet." << std::endl;
+        cout << "No transactions yet." << endl;
     }
     for (int i = 0; i < historyCount; i++) {
-        std::cout << *history[i] << std::endl;
+        cout << *history[i] << endl;
     }
-    std::cout << "Balance: " << balance << " EGP" << std::endl;
+    cout << "Balance: " << balance << " EGP" << endl;
 }
 
 bool Account::isOwnedBy(const Customer* customer) const {
     return owner == customer;
 }
 
-std::ostream& operator<<(std::ostream& out, const Account& a) {
-    out << "Account " << a.accountId << " | owner: " << (a.owner ? a.owner->getName() : "none")
-        << " | plan: " << (a.plan ? a.plan->getName() : "none")
-        << " | balance: " << a.balance << " EGP"
+ostream& operator<<(ostream& out, const Account& a) {
+    out << "Account " << a.accountId << " | owner: ";
+    if (a.owner != nullptr) {
+        out << a.owner->getName();
+    } else {
+        out << "none";
+    }
+    out << " | plan: ";
+    if (a.plan != nullptr) {
+        out << a.plan->getName();
+    } else {
+        out << "none";
+    }
+    out << " | balance: " << a.balance << " EGP"
         << " | yearly interest: " << a.calculateYearlyInterest() << " EGP"
         << " | transactions: " << a.historyCount;
     return out;

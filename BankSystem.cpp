@@ -9,7 +9,6 @@
 #include "Enums.h"
 #include <iostream>
 #include <string>
-#include <ctime>
 
 using namespace std;
 
@@ -18,7 +17,7 @@ const int MAX_PLANS = 50;
 const int MAX_ACCOUNTS = 100;
 const int MAX_TRANSACTIONS = 300;
 
-static bool readInt(const string& prompt, int& value) {
+bool readInt(const string& prompt, int& value) {
     cout << prompt;
     if (!(cin >> value)) {
         if (!cin.eof()) {
@@ -32,7 +31,7 @@ static bool readInt(const string& prompt, int& value) {
     return true;
 }
 
-static bool readDouble(const string& prompt, double& value) {
+bool readDouble(const string& prompt, double& value) {
     cout << prompt;
     if (!(cin >> value)) {
         if (!cin.eof()) {
@@ -46,7 +45,7 @@ static bool readDouble(const string& prompt, double& value) {
     return true;
 }
 
-static bool readText(const string& prompt, string& text) {
+bool readText(const string& prompt, string& text) {
     cout << prompt;
     if (!getline(cin, text) || text.find_first_not_of(' ') == string::npos) {
         cout << "Invalid input." << endl;
@@ -55,7 +54,7 @@ static bool readText(const string& prompt, string& text) {
     return true;
 }
 
-static bool readDate(Date& date) {
+bool readDate(Date& date) {
     int day, month, year;
     if (!readInt("Day: ", day) || !readInt("Month: ", month) || !readInt("Year: ", year)) {
         return false;
@@ -64,7 +63,7 @@ static bool readDate(Date& date) {
     return true;
 }
 
-static void showPerson(const Person* person) {
+void showPerson(const Person* person) {
     person->displayInfo();
 }
 
@@ -135,10 +134,11 @@ void BankSystem::registerCustomer() {
         return;
     }
     string name, city;
-    int occupationChoice, typeChoice;
+    string occupationChoice;
+    int typeChoice;
     if (!readText("Name: ", name) || !readText("City: ", city)) return;
-    if (!readInt("Occupation (1 Student, 2 Employee, 3 Self-employed, 4 Retired): ", occupationChoice)) return;
-    if (occupationChoice < 1 || occupationChoice > 4) {
+    if (!readText("Occupation (1 Student, 2 Employee, 3 Self-employed, 4 Retired): ", occupationChoice)) return;
+    if (occupationChoice != "1" && occupationChoice != "2" && occupationChoice != "3" && occupationChoice != "4") {
         cout << "Invalid occupation." << endl;
         return;
     }
@@ -148,7 +148,7 @@ void BankSystem::registerCustomer() {
         return;
     }
 
-    Occupation occupation = stringToOccupation(to_string(occupationChoice));
+    Occupation occupation = stringToOccupation(occupationChoice);
     if (typeChoice == 2) {
         customers[customerCount] = new PremiumCustomer(nextCustomerId, name, city, occupation);
     } else {
@@ -192,13 +192,7 @@ void BankSystem::openAccount() {
         cout << "Opening deposit is below the plan minimum of " << plan->getMinOpeningDeposit() << " EGP." << endl;
         return;
     }
-    time_t now = time(nullptr);
-    tm* local = localtime(&now);
-    Date date(local->tm_mday, local->tm_mon + 1, local->tm_year + 1900);
-    if (!date.isValid()) {
-        cout << "Invalid system date." << endl;
-        return;
-    }
+    Date date(1, 1, 2026);
 
     Account* account = new Account(nextAccountId, customer, plan, deposit);
     Transaction* t = new Transaction(nextTransactionId, TransactionType::DEPOSIT, deposit, account, nullptr, date);

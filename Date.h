@@ -2,6 +2,7 @@
 #define DATE_H
 
 #include <string>
+using namespace std;
 
 class Date {
 private:
@@ -22,7 +23,7 @@ public:
 
     bool isValid() const;
     bool operator==(const Date& other) const;
-    std::string toString() const;
+    string toString() const;
 };
 
 #endif

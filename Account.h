@@ -2,6 +2,7 @@
 #define ACCOUNT_H
 
 #include <iostream>
+using namespace std;
 
 class Customer;
 class AccountPlan;
@@ -42,7 +43,7 @@ public:
     void printStatement() const;
     bool isOwnedBy(const Customer* customer) const;
 
-    friend std::ostream& operator<<(std::ostream& out, const Account& a);
+    friend ostream& operator<<(ostream& out, const Account& a);
 };
 
 #endif

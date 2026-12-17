@@ -3,11 +3,12 @@
 
 #include <string>
 #include "Enums.h"
+using namespace std;
 
 class AccountPlan {
 private:
     int planId;
-    std::string name;
+    string name;
     AccountType type;
     double interestRate;
     double transactionFee;
@@ -15,17 +16,17 @@ private:
 
 public:
     AccountPlan();
-    AccountPlan(int id, const std::string& planName, AccountType planType,
+    AccountPlan(int id, const string& planName, AccountType planType,
                 double rate, double fee, double minDeposit);
 
     int getPlanId() const;
-    std::string getName() const;
+    string getName() const;
     AccountType getType() const;
     double getInterestRate() const;
     double getTransactionFee() const;
     double getMinOpeningDeposit() const;
 
-    void setName(const std::string& planName);
+    void setName(const string& planName);
     void setType(AccountType planType);
     void setInterestRate(double rate);
     void setTransactionFee(double fee);

@@ -1,5 +1,4 @@
 #include <iostream>
-#include <iomanip>
 #include "BankSystem.h"
 
 using namespace std;
@@ -22,7 +21,6 @@ void showMenu() {
 }
 
 int main() {
-    cout << fixed << setprecision(2);
     BankSystem bank;
     int choice = 0;
 

@@ -4,6 +4,7 @@
 #include <iostream>
 #include "Date.h"
 #include "Enums.h"
+using namespace std;
 
 class Account;
 
@@ -47,7 +48,7 @@ public:
 
     bool operator==(const Transaction& other) const;
     bool operator>(const Transaction& other) const;
-    friend std::ostream& operator<<(std::ostream& out, const Transaction& t);
+    friend ostream& operator<<(ostream& out, const Transaction& t);
 };
 
 #endif

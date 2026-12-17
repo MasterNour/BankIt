@@ -3,6 +3,7 @@
 
 #include "Person.h"
 #include "Enums.h"
+using namespace std;
 
 class Customer : public Person {
 private:
@@ -11,10 +12,10 @@ private:
 
 public:
     Customer();
-    Customer(int id, const std::string& personName, const std::string& personCity, Occupation occ);
+    Customer(int id, const string& personName, const string& personCity, Occupation occ);
 
     void displayInfo() const override;
-    std::string getRole() const override;
+    string getRole() const override;
 
     bool canOpenAccount() const;
     void addAccount();
