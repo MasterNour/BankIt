@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CUSTOMER_H
+#define CUSTOMER_H
 #include "Person.h"
 #include "Enums.h"
 using namespace std;
@@ -25,3 +26,5 @@ public:
     void setOccupation(Occupation o);
     void setAccountsOpened(int count);
 };
+
+#endif

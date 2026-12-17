@@ -1,4 +1,5 @@
-#pragma once
+#ifndef PERSON_H
+#define PERSON_H
 #include <string>
 using namespace std;
 
@@ -28,3 +29,5 @@ public:
     void setCity(string c);
     static int getTotalPersons();
 };
+
+#endif

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef TRANSACTION_H
+#define TRANSACTION_H
 #include <iostream>
 #include "Enums.h"
 #include "Date.h"
@@ -47,3 +48,5 @@ public:
     void setDate(Date d);
     void setStatus(TransactionStatus s);
 };
+
+#endif

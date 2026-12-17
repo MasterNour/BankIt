@@ -1,4 +1,5 @@
-#pragma once
+#ifndef PREMIUMCUSTOMER_H
+#define PREMIUMCUSTOMER_H
 #include "Customer.h"
 using namespace std;
 
@@ -21,3 +22,5 @@ public:
     void setOverdraftLimit(double limit);
     void setRewardPoints(int points);
 };
+
+#endif

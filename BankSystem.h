@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BANKSYSTEM_H
+#define BANKSYSTEM_H
 #include <string>
 #include "Customer.h"
 #include "PremiumCustomer.h"
@@ -55,3 +56,5 @@ public:
 
     void run();
 };
+
+#endif

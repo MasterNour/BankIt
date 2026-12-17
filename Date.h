@@ -1,4 +1,5 @@
-#pragma once
+#ifndef DATE_H
+#define DATE_H
 #include <string>
 using namespace std;
 
@@ -24,3 +25,5 @@ public:
     void setMonth(int m);
     void setYear(int y);
 };
+
+#endif

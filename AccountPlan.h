@@ -1,4 +1,5 @@
-#pragma once
+#ifndef ACCOUNTPLAN_H
+#define ACCOUNTPLAN_H
 #include <string>
 #include "Enums.h"
 using namespace std;
@@ -32,3 +33,5 @@ public:
     void setTransactionFee(double fee);
     void setMinOpeningDeposit(double minDeposit);
 };
+
+#endif

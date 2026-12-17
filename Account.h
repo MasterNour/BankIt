@@ -1,4 +1,5 @@
-#pragma once
+#ifndef ACCOUNT_H
+#define ACCOUNT_H
 #include <iostream>
 using namespace std;
 
@@ -45,3 +46,5 @@ public:
     void setPlan(AccountPlan* p);
     void setBalance(double b);
 };
+
+#endif
