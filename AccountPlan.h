@@ -1,11 +1,10 @@
-#ifndef ACCOUNTPLAN_H
-#define ACCOUNTPLAN_H
-
+#pragma once
 #include <string>
 #include "Enums.h"
 using namespace std;
 
-class AccountPlan {
+class AccountPlan
+{
 private:
     int planId;
     string name;
@@ -16,8 +15,9 @@ private:
 
 public:
     AccountPlan();
-    AccountPlan(int id, const string& planName, AccountType planType,
-                double rate, double fee, double minDeposit);
+    AccountPlan(int id, string n, AccountType t, double rate, double fee, double minDeposit);
+
+    void displayPlan() const;
 
     int getPlanId() const;
     string getName() const;
@@ -25,14 +25,10 @@ public:
     double getInterestRate() const;
     double getTransactionFee() const;
     double getMinOpeningDeposit() const;
-
-    void setName(const string& planName);
-    void setType(AccountType planType);
+    void setPlanId(int id);
+    void setName(string n);
+    void setType(AccountType t);
     void setInterestRate(double rate);
     void setTransactionFee(double fee);
     void setMinOpeningDeposit(double minDeposit);
-
-    void displayPlan() const;
 };
-
-#endif

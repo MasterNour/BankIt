@@ -1,22 +1,20 @@
-#ifndef CUSTOMER_H
-#define CUSTOMER_H
-
+#pragma once
 #include "Person.h"
 #include "Enums.h"
 using namespace std;
 
-class Customer : public Person {
+class Customer : public Person
+{
 private:
     Occupation occupation;
     int accountsOpened;
 
 public:
     Customer();
-    Customer(int id, const string& personName, const string& personCity, Occupation occ);
+    Customer(int id, string n, string c, Occupation o);
 
-    void displayInfo() const override;
-    string getRole() const override;
-
+    virtual void displayInfo() const;
+    virtual string getRole() const;
     bool canOpenAccount() const;
     void addAccount();
     virtual double getOverdraftLimit() const;
@@ -24,7 +22,6 @@ public:
 
     Occupation getOccupation() const;
     int getAccountsOpened() const;
-    void setOccupation(Occupation occ);
+    void setOccupation(Occupation o);
+    void setAccountsOpened(int count);
 };
-
-#endif

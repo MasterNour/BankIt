@@ -1,27 +1,23 @@
-#ifndef PREMIUMCUSTOMER_H
-#define PREMIUMCUSTOMER_H
-
+#pragma once
 #include "Customer.h"
 using namespace std;
 
-class PremiumCustomer : public Customer {
+class PremiumCustomer : public Customer
+{
 private:
     double overdraftLimit;
     int rewardPoints;
 
 public:
     PremiumCustomer();
-    PremiumCustomer(int id, const string& personName, const string& personCity,
-                    Occupation occ, double limit = 5000);
-    PremiumCustomer(const Customer& c, double limit);
+    PremiumCustomer(const Customer& c, double limit = 5000);
 
-    void displayInfo() const override;
-    string getRole() const override;
-    double getOverdraftLimit() const override;
-    void addRewardPoint() override;
+    virtual void displayInfo() const;
+    virtual string getRole() const;
+    virtual double getOverdraftLimit() const;
+    virtual void addRewardPoint();
 
     int getRewardPoints() const;
     void setOverdraftLimit(double limit);
+    void setRewardPoints(int points);
 };
-
-#endif

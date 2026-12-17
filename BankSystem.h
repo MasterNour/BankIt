@@ -1,36 +1,43 @@
-#ifndef BANKSYSTEM_H
-#define BANKSYSTEM_H
+#pragma once
+#include <string>
+#include "Customer.h"
+#include "PremiumCustomer.h"
+#include "AccountPlan.h"
+#include "Account.h"
+#include "Transaction.h"
+#include "Date.h"
+using namespace std;
 
-class Customer;
-class AccountPlan;
-class Account;
-class Transaction;
-
-class BankSystem {
+class BankSystem
+{
 private:
     Customer** customers;
     AccountPlan** plans;
     Account** accounts;
     Transaction** transactions;
-
     int customerCount;
     int planCount;
     int accountCount;
     int transactionCount;
-
     int nextCustomerId;
     int nextPlanId;
     int nextAccountId;
     int nextTransactionId;
 
+    int readInt();
+    double readDouble();
+    string readLine();
+    bool readDate(Date& date);
+    void printPerson(const Person* p) const;
+
 public:
     BankSystem();
     ~BankSystem();
 
-    Customer* findCustomer(int id) const;
-    Account* findAccount(int id) const;
-    AccountPlan* findPlan(int id) const;
-    Transaction* findTransaction(int id) const;
+    Customer* findCustomer(int id);
+    Account* findAccount(int id);
+    AccountPlan* findPlan(int id);
+    Transaction* findTransaction(int id);
 
     void registerCustomer();
     void openAccount();
@@ -44,7 +51,7 @@ public:
     void displayAllCustomers() const;
 
     bool isDuplicateTransfer(const Transaction& t) const;
-    void rewardOwner(const Account* account);
-};
+    void rewardOwner(const Account* a);
 
-#endif
+    void run();
+};
