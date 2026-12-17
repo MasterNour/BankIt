@@ -1,6 +1,0 @@
-#ifndef BANKIT_CHECKING_ACCOUNT_H
-#define BANKIT_CHECKING_ACCOUNT_H
-
-
-
-#endif 

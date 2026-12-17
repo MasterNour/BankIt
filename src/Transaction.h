@@ -1,6 +1,0 @@
-#ifndef BANKIT_TRANSACTION_H
-#define BANKIT_TRANSACTION_H
-
-
-
-#endif
