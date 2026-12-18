@@ -5,6 +5,7 @@
     3- Mostafa Mohammed Eid Khalil - 78250265
     4- Youssef Amr Attia - 78250300
 */
+#include <string>
 #include <iostream>
 #include "PremiumCustomer.h"
 using namespace std;
@@ -14,13 +15,17 @@ PremiumCustomer::PremiumCustomer() : Customer()
     overdraftLimit = 5000;
     rewardPoints = 0;
 }
-
+PremiumCustomer::PremiumCustomer(int id, string n, string c, Occupation o , int a , double l , int r) : Customer(id , n , c , o , a)
+{
+    overdraftLimit = l;
+    rewardPoints = r;
+}
 // builds a premium customer from an existing customer
-PremiumCustomer::PremiumCustomer(const Customer& c, double limit)
-    : Customer(c.getPersonId(), c.getName(), c.getCity(), c.getOccupation())
+PremiumCustomer::PremiumCustomer(const Customer& c, double l)
+    : Customer(c.getPersonId(), c.getName(), c.getCity(), c.getOccupation() , c.getAccountsOpened () )
 {
     setAccountsOpened(c.getAccountsOpened());
-    overdraftLimit = limit;
+    overdraftLimit = l;
     rewardPoints = 0;
 }
 
@@ -28,7 +33,9 @@ PremiumCustomer::PremiumCustomer(const Customer& c, double limit)
 void PremiumCustomer::displayInfo() const
 {
     Customer::displayInfo();
-    cout << "    Overdraft limit: " << overdraftLimit << " EGP | Reward points: " << rewardPoints << endl;
+    cout << "ID: " << personId << " | " << name << " | " << city << " | " << getRole()
+    << " | " << occupationToString(occupation) << " | Accounts: " << accountsOpened <<" | Overdraft limit: " 
+    << overdraftLimit << " EGP | Reward points: " << rewardPoints << endl;
 }
 
 string PremiumCustomer::getRole() const
@@ -49,5 +56,5 @@ void PremiumCustomer::addRewardPoint()
 }
 
 int PremiumCustomer::getRewardPoints() const { return rewardPoints; }
-void PremiumCustomer::setOverdraftLimit(double limit) { overdraftLimit = limit; }
-void PremiumCustomer::setRewardPoints(int points) { rewardPoints = points; }
+void PremiumCustomer::setOverdraftLimit(double l) { overdraftLimit = l; }
+void PremiumCustomer::setRewardPoints(int r) { rewardPoints = r; }
