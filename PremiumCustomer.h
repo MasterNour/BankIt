@@ -8,6 +8,7 @@
 #ifndef PREMIUMCUSTOMER_H
 #define PREMIUMCUSTOMER_H
 #include "Customer.h"
+#include <iostream>
 using namespace std;
 
 // premium customer, has an overdraft limit and reward points
@@ -19,16 +20,17 @@ private:
 
 public:
     PremiumCustomer();
+    PremiumCustomer(int id, string n, string c, Occupation o , int a , double l , int r);
     PremiumCustomer(const Customer& c, double limit = 5000);
 
-    virtual void displayInfo() const;
-    virtual string getRole() const;
-    virtual double getOverdraftLimit() const;
-    virtual void addRewardPoint();
+    virtual void displayInfo() const override ;
+    virtual string getRole() const override ;
+    virtual double getOverdraftLimit() const override ;
+    virtual void addRewardPoint() override ;
 
     int getRewardPoints() const;
-    void setOverdraftLimit(double limit);
-    void setRewardPoints(int points);
+    void setOverdraftLimit(double l);
+    void setRewardPoints(int r );
 };
 
 #endif
