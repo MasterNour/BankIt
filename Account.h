@@ -1,3 +1,10 @@
+/*
+    Team members:
+    1- Ahmed Mohamed Mahmoud Abdelkader - 78250344
+    2- Nour Eldin Mahmoud - 78250276
+    3- Mostafa Mohammed Eid Khalil - 78250265
+    4- Youssef Amr Attia - 78250300
+*/
 #ifndef ACCOUNT_H
 #define ACCOUNT_H
 #include <iostream>
@@ -7,6 +14,7 @@ class Customer;
 class AccountPlan;
 class Transaction;
 
+// a bank account, it owns the array of its transactions but not the transactions themselves
 class Account
 {
 private:

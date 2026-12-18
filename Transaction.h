@@ -1,3 +1,10 @@
+/*
+    Team members:
+    1- Ahmed Mohamed Mahmoud Abdelkader - 78250344
+    2- Nour Eldin Mahmoud - 78250276
+    3- Mostafa Mohammed Eid Khalil - 78250265
+    4- Youssef Amr Attia - 78250300
+*/
 #ifndef TRANSACTION_H
 #define TRANSACTION_H
 #include <iostream>
@@ -7,6 +14,7 @@ using namespace std;
 
 class Account;
 
+// one deposit, withdrawal or transfer, it keeps its own Date
 class Transaction
 {
 private:

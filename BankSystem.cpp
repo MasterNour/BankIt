@@ -1,7 +1,15 @@
+/*
+    Team members:
+    1- Ahmed Mohamed Mahmoud Abdelkader - 78250344
+    2- Nour Eldin Mahmoud - 78250276
+    3- Mostafa Mohammed Eid Khalil - 78250265
+    4- Youssef Amr Attia - 78250300
+*/
 #include <iostream>
 #include "BankSystem.h"
 using namespace std;
 
+// creates the arrays and the 4 sample plans (plan 1 is the student plan)
 BankSystem::BankSystem()
 {
     customers = new Customer*[100];
@@ -23,6 +31,7 @@ BankSystem::BankSystem()
     plans[planCount++] = new AccountPlan(nextPlanId++, "Basic Current", AccountType::CURRENT, 0.0, 10.0, 500.0);
 }
 
+// deletes every object first and then the arrays
 BankSystem::~BankSystem()
 {
     for (int i = 0; i < transactionCount; i++) delete transactions[i];
@@ -35,6 +44,7 @@ BankSystem::~BankSystem()
     delete[] customers;
 }
 
+// reads a number, a wrong input gives 0 and -1 means the input ended
 int BankSystem::readInt()
 {
     int value;
@@ -49,6 +59,7 @@ int BankSystem::readInt()
     return value;
 }
 
+// same as readInt but for amounts
 double BankSystem::readDouble()
 {
     double value;
@@ -70,6 +81,7 @@ string BankSystem::readLine()
     return text;
 }
 
+// asks for day, month and year and checks the date (R8)
 bool BankSystem::readDate(Date& date)
 {
     cout << "Day: ";
@@ -87,11 +99,13 @@ bool BankSystem::readDate(Date& date)
     return true;
 }
 
+// works with any Person, displayInfo() decides what to print
 void BankSystem::printPerson(const Person* p) const
 {
     p->displayInfo();
 }
 
+// the find functions return nullptr when nothing matches
 Customer* BankSystem::findCustomer(int id)
 {
     for (int i = 0; i < customerCount; i++)
@@ -120,6 +134,7 @@ Transaction* BankSystem::findTransaction(int id)
     return nullptr;
 }
 
+// creates a Customer or a PremiumCustomer
 void BankSystem::registerCustomer()
 {
     if (customerCount == 100)
@@ -166,6 +181,7 @@ void BankSystem::registerCustomer()
     cout << "Customer registered with ID " << c->getPersonId() << "." << endl;
 }
 
+// checks R1 to R3, creates the account and its first DEPOSIT
 void BankSystem::openAccount()
 {
     cout << "Customer ID: ";
@@ -222,6 +238,7 @@ void BankSystem::openAccount()
     cout << *a << endl;
 }
 
+// anyone can deposit into any account
 void BankSystem::depositMoney()
 {
     cout << "Account ID: ";
@@ -254,6 +271,7 @@ void BankSystem::depositMoney()
     cout << *t << endl;
 }
 
+// only the owner can withdraw, amount plus fee must fit in the available balance
 void BankSystem::withdrawMoney()
 {
     cout << "Customer ID: ";
@@ -307,6 +325,7 @@ void BankSystem::withdrawMoney()
     cout << *t << endl;
 }
 
+// checks all the rules first and only then moves the money
 void BankSystem::transferMoney()
 {
     cout << "Customer ID: ";
@@ -380,6 +399,7 @@ void BankSystem::transferMoney()
     cout << *t << endl;
 }
 
+// R10: source gets amount plus fee back, target gives the amount back
 void BankSystem::reverseTransfer()
 {
     cout << "Customer ID: ";
@@ -446,6 +466,7 @@ void BankSystem::viewStatement()
     a->printStatement();
 }
 
+// loops over the customers through Person pointers (polymorphism)
 void BankSystem::displayAllCustomers() const
 {
     if (customerCount == 0)
@@ -457,6 +478,7 @@ void BankSystem::displayAllCustomers() const
         printPerson(customers[i]);
 }
 
+// R9: a completed transfer equal to this one already exists
 bool BankSystem::isDuplicateTransfer(const Transaction& t) const
 {
     for (int i = 0; i < transactionCount; i++)
@@ -468,12 +490,14 @@ bool BankSystem::isDuplicateTransfer(const Transaction& t) const
     return false;
 }
 
+// gives the owner a point, only premium customers actually keep it
 void BankSystem::rewardOwner(const Account* a)
 {
     if (a != nullptr && a->getOwner() != nullptr)
         a->getOwner()->addRewardPoint();
 }
 
+// main menu loop
 void BankSystem::run()
 {
     int choice = 0;

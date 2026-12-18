@@ -1,3 +1,10 @@
+/*
+    Team members:
+    1- Ahmed Mohamed Mahmoud Abdelkader - 78250344
+    2- Nour Eldin Mahmoud - 78250276
+    3- Mostafa Mohammed Eid Khalil - 78250265
+    4- Youssef Amr Attia - 78250300
+*/
 #include <iostream>
 #include "PremiumCustomer.h"
 using namespace std;
@@ -8,6 +15,7 @@ PremiumCustomer::PremiumCustomer() : Customer()
     rewardPoints = 0;
 }
 
+// builds a premium customer from an existing customer
 PremiumCustomer::PremiumCustomer(const Customer& c, double limit)
     : Customer(c.getPersonId(), c.getName(), c.getCity(), c.getOccupation())
 {
@@ -16,6 +24,7 @@ PremiumCustomer::PremiumCustomer(const Customer& c, double limit)
     rewardPoints = 0;
 }
 
+// prints the customer line then the premium extras
 void PremiumCustomer::displayInfo() const
 {
     Customer::displayInfo();
@@ -27,11 +36,13 @@ string PremiumCustomer::getRole() const
     return "Premium";
 }
 
+// this is what lets a premium account go below zero
 double PremiumCustomer::getOverdraftLimit() const
 {
     return overdraftLimit;
 }
 
+// premium customers earn one point per completed operation
 void PremiumCustomer::addRewardPoint()
 {
     rewardPoints++;

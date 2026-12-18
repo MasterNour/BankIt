@@ -1,8 +1,16 @@
+/*
+    Team members:
+    1- Ahmed Mohamed Mahmoud Abdelkader - 78250344
+    2- Nour Eldin Mahmoud - 78250276
+    3- Mostafa Mohammed Eid Khalil - 78250265
+    4- Youssef Amr Attia - 78250300
+*/
 #ifndef ENUMS_H
 #define ENUMS_H
 #include <string>
 using namespace std;
 
+// every enum has a function that turns it into text and one that turns text (or a menu number) back
 enum class AccountType { SAVINGS, CURRENT, STUDENT };
 enum class Occupation { STUDENT, EMPLOYEE, SELF_EMPLOYED, RETIRED };
 enum class TransactionType { DEPOSIT, WITHDRAWAL, TRANSFER };

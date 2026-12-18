@@ -1,3 +1,10 @@
+/*
+    Team members:
+    1- Ahmed Mohamed Mahmoud Abdelkader - 78250344
+    2- Nour Eldin Mahmoud - 78250276
+    3- Mostafa Mohammed Eid Khalil - 78250265
+    4- Youssef Amr Attia - 78250300
+*/
 #include "Transaction.h"
 #include "Account.h"
 #include "AccountPlan.h"
@@ -16,6 +23,7 @@ Transaction::Transaction()
     totalTransactions++;
 }
 
+// every constructor adds one to the transaction counter
 Transaction::Transaction(int id, TransactionType t, double amt, Account* acc, Account* target, Date d)
 {
     transactionId = id;
@@ -28,11 +36,13 @@ Transaction::Transaction(int id, TransactionType t, double amt, Account* acc, Ac
     totalTransactions++;
 }
 
+// and the destructor takes it back
 Transaction::~Transaction()
 {
     totalTransactions--;
 }
 
+// deposits are free, the other types pay the fee of the account plan
 double Transaction::calculateFee() const
 {
     if (type == TransactionType::DEPOSIT) return 0;
@@ -40,27 +50,32 @@ double Transaction::calculateFee() const
     return account->getPlan()->getTransactionFee();
 }
 
+// amount plus fee
 double Transaction::calculateTotalAmount() const
 {
     return amount + calculateFee();
 }
 
+// marks the transaction as reversed, the money is moved by BankSystem
 void Transaction::reverse()
 {
     status = TransactionStatus::REVERSED;
 }
 
+// same type, accounts, amount and date
 bool Transaction::operator==(const Transaction& other) const
 {
     return type == other.type && account == other.account && targetAccount == other.targetAccount
         && amount == other.amount && date == other.date;
 }
 
+// compares the total amounts
 bool Transaction::operator>(const Transaction& other) const
 {
     return calculateTotalAmount() > other.calculateTotalAmount();
 }
 
+// prints the transaction on one line
 ostream& operator<<(ostream& out, const Transaction& t)
 {
     out << "Transaction " << t.transactionId << " | " << transactionTypeToString(t.type);

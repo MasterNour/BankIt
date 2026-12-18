@@ -1,8 +1,16 @@
+/*
+    Team members:
+    1- Ahmed Mohamed Mahmoud Abdelkader - 78250344
+    2- Nour Eldin Mahmoud - 78250276
+    3- Mostafa Mohammed Eid Khalil - 78250265
+    4- Youssef Amr Attia - 78250300
+*/
 #ifndef PERSON_H
 #define PERSON_H
 #include <string>
 using namespace std;
 
+// abstract base class for every person the bank knows about
 class Person
 {
 protected:

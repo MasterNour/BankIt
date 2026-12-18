@@ -1,3 +1,10 @@
+/*
+    Team members:
+    1- Ahmed Mohamed Mahmoud Abdelkader - 78250344
+    2- Nour Eldin Mahmoud - 78250276
+    3- Mostafa Mohammed Eid Khalil - 78250265
+    4- Youssef Amr Attia - 78250300
+*/
 #include <iostream>
 #include "AccountPlan.h"
 using namespace std;
@@ -22,6 +29,7 @@ AccountPlan::AccountPlan(int id, string n, AccountType t, double rate, double fe
     minOpeningDeposit = minDeposit;
 }
 
+// prints the plan on one line
 void AccountPlan::displayPlan() const
 {
     cout << planId << " | " << name << " | " << accountTypeToString(type) << " | "
