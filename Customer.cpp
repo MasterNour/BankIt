@@ -5,6 +5,7 @@
     3- Mostafa Mohammed Eid Khalil - 78250265
     4- Youssef Amr Attia - 78250300
 */
+#include <string>
 #include <iostream>
 #include "Customer.h"
 using namespace std;
@@ -15,10 +16,10 @@ Customer::Customer() : Person()
     accountsOpened = 0;
 }
 
-Customer::Customer(int id, string n, string c, Occupation o) : Person(id, n, c)
+Customer::Customer(int id, string n, string c, Occupation o , int a) : Person(id, n, c)
 {
     occupation = o;
-    accountsOpened = 0;
+    accountsOpened = a;
 }
 
 // prints the customer on one line, getRole() tells us if it is Customer or Premium
